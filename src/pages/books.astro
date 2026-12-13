@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Contents from '../components/Contents.astro';
 import Site from '../layouts/Site.astro';
 import PageHeading from '../components/PageHeading.astro';
 import Card from '../components/Card.astro';
@@ -17,10 +18,15 @@ const years = await bookYears();
         <ul role="list">
           {books.map(async (book) => {
             const { lang, title, author, rating, summary, link } = book.data;
-            const { Content } = await render(book);
+            const { Content, headings } = await render(book);
             return (
               <li>
-                <details class="book" lang={lang}>
+                <details
+                  class="book"
+                  lang={lang}
+                  id={book.id}
+                  data-keywords={[book.data.finished, ...book.data.tags].join(' ')}
+                >
                   <summary>
                     <span class="chevron" aria-hidden="true"></span>
                     <h3 class="title">{title}</h3>
@@ -35,6 +41,7 @@ const years = await bookYears();
                       </span>
                     )}
                   </summary>
+                  <Contents headings={headings} id={book.id + '-contents'} />
                   <div class="body">
                     <p>{summary}</p>
                     {link && (
@@ -66,3 +73,26 @@ const years = await bookYears();
     )}
   </div>
 </Site>
+
+<script>
+  function revealBook() {
+    let fragment;
+    try {
+      fragment = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(fragment);
+    const row = target?.closest<HTMLDetailsElement>('details.book');
+    if (row && target) {
+      row.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+    }
+  }
+  revealBook();
+  window.addEventListener('hashchange', revealBook);
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (link?.href === location.href && location.hash) revealBook();
+  });
+</script>

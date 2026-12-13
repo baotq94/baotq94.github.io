@@ -1,0 +1,128 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Icon from './Icon.astro';
+interface Props {
+  headings: MarkdownHeading[];
+  id: string;
+}
+const { headings, id } = Astro.props;
+const eligible = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+{eligible.length >= 3 && (
+  <section class="contents" lang="en" aria-label="Table of contents" data-contents>
+    <div class="contents-inner">
+      <button
+        class="icon-button toc-open"
+        aria-label="Open table of contents"
+        aria-expanded="false"
+        aria-controls={id}
+        title="On this page"
+      >
+        <Icon name="contents" />
+      </button>
+      <div class="toc-panel" id={id} hidden>
+        <div class="toc-head">
+          <strong>On this page</strong>
+          <button class="icon-button toc-close" aria-label="Close table of contents">
+            <Icon name="close" />
+          </button>
+        </div>
+        <nav aria-label="Sections">
+          {eligible.map((h) => (
+            <a data-depth={h.depth} href={'#' + encodeURIComponent(h.slug)}>
+              {h.text}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </section>
+)}
+<script>
+  import '../lib/contents';
+</script>
+<style>
+  .contents {
+    position: sticky;
+    z-index: 2;
+    top: 5.25rem;
+    display: flex;
+    justify-content: flex-end;
+    height: 0;
+    pointer-events: none;
+  }
+  .contents-inner {
+    width: min(15rem, calc((100vw - var(--measure)) / 2 - 4rem));
+    pointer-events: none;
+  }
+  .toc-open,
+  .toc-panel {
+    pointer-events: auto;
+    background: var(--bg);
+  }
+  .toc-open {
+    float: right;
+    border: var(--border);
+    border-radius: 6px;
+    width: 38px;
+  }
+  .toc-panel {
+    border-inline-start: var(--border);
+    padding-inline: 0.85rem;
+    max-height: calc(100dvh - 7rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+  }
+  nav {
+    display: grid;
+    gap: 0.2rem;
+  }
+  a {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+    padding: 0.35rem 0.25rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a[data-depth='3'] {
+    padding-inline-start: 1rem;
+  }
+  a:hover,
+  a[aria-current] {
+    color: var(--accent);
+  }
+  [hidden] {
+    display: none;
+  }
+  @media (min-width: 1200px) {
+    :global(.books) .contents-inner {
+      position: absolute;
+      left: calc(100% + 1rem);
+    }
+  }
+  @media (max-width: 1199px) {
+    .contents {
+      top: 4.8rem;
+    }
+    .contents-inner {
+      width: auto;
+    }
+    .toc-panel {
+      width: min(18rem, calc(100vw - 3rem));
+      max-height: 60dvh;
+      border: var(--border);
+      border-radius: 8px;
+      padding-bottom: 0.6rem;
+      box-shadow: 0 5px 20px #0002;
+    }
+  }
+</style>

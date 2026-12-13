@@ -1,3 +1,5 @@
+import { basename } from 'node:path';
+import { rehypeHeadingIds } from '@astrojs/markdown-remark';
 import { visit, SKIP } from 'unist-util-visit';
 
 export const site = 'https://baotq94.github.io';
@@ -27,5 +29,26 @@ export function articleMarkup() {
         node.properties.rel = ['noopener', 'noreferrer'];
       }
     });
+  };
+}
+
+export function bookHeadingIds() {
+  return (tree, file) => {
+    if (!file.path?.split(/[\\/]/).includes('books')) return;
+    rehypeHeadingIds()(tree, file);
+    const prefix = basename(file.path, '.md') + '--';
+    const ids = new Map(file.data.astro.headings.map((h) => [h.slug, prefix + h.slug]));
+    visit(tree, 'element', (node) => {
+      if (/^h[1-6]$/.test(node.tagName)) node.properties.id = ids.get(node.properties.id);
+      if (
+        node.tagName === 'a' &&
+        typeof node.properties.href === 'string' &&
+        node.properties.href.startsWith('#')
+      ) {
+        const id = ids.get(node.properties.href.slice(1));
+        if (id) node.properties.href = '#' + id;
+      }
+    });
+    for (const h of file.data.astro.headings) h.slug = ids.get(h.slug);
   };
 }

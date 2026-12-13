@@ -10,6 +10,8 @@ Use Node.js 24 and install dependencies with `npm ci`.
 | `npm run build`   | Build the static site in `dist/`.                           |
 | `npm run preview` | Serve the production build locally.                         |
 
+To try full-text search locally, run `npm run build` followed by `npm run preview`. The build generates the Pagefind indexes from published article and book content.
+
 ## Posts
 
 Organize posts in `posts/Backend/`, `posts/Cloud/`, `posts/Building/`, and `posts/Personal/`.

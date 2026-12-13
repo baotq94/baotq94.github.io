@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  class="icon-button"
+  id="open-search"
+  aria-label="Search"
+  title="Search (⌘K / Ctrl+K)"
+  aria-haspopup="dialog"
+>
+  <Icon name="search" />
+</button>
+<div class="theme-control">
+  <button
+    class="icon-button"
+    id="theme-button"
+    popovertarget="theme-options"
+    aria-label="Choose theme"
+    title="Choose theme"
+  >
+    <Icon name="theme" />
+  </button>
+  <div id="theme-options" popover>
+    <fieldset>
+      <legend>Theme</legend>
+      {['System', 'Light', 'Dark'].map((label) => (
+        <label>
+          <input type="radio" name="theme" value={label.toLowerCase()} />
+          {label}
+        </label>
+      ))}
+    </fieldset>
+  </div>
+</div>
+<dialog id="search-dialog" aria-label="Search posts and books">
+  <div class="search-bar">
+    <Icon name="search" />
+    <input
+      type="search"
+      id="search-query"
+      aria-label="Search posts and books"
+      placeholder="Search posts and books"
+      autocomplete="off"
+    />
+    <button class="icon-button" id="close-search" aria-label="Close search">
+      <Icon name="close" />
+    </button>
+  </div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results"></ul>
+</dialog>
+<script>
+  import '../lib/search';
+  const radios = document.querySelectorAll<HTMLInputElement>('#theme-options input');
+  const current = document.documentElement.dataset.theme ?? 'system';
+  for (const radio of radios) {
+    radio.checked = radio.value === current;
+    radio.addEventListener('change', () => {
+      document.documentElement.dataset.theme = radio.value;
+      try {
+        localStorage.setItem('theme', radio.value);
+      } catch {}
+      document.querySelector<HTMLElement>('#theme-options')?.hidePopover();
+      document.querySelector<HTMLButtonElement>('#theme-button')?.focus();
+    });
+  }
+</script>

@@ -1,4 +1,6 @@
 ---
+import HeaderControls from '../components/HeaderControls.astro';
+import '../styles/controls.css';
 import '../styles/base.css';
 import '../styles/shell.css';
 interface Props {
@@ -22,6 +24,12 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const mode = localStorage.getItem('theme');
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -52,6 +60,7 @@ const links = [
               {label}
             </a>
           ))}
+          <HeaderControls />
         </nav>
       </header>
       <main>

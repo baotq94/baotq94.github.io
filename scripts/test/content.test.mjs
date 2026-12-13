@@ -138,3 +138,21 @@ test('published Markdown is sanitized and preserves diagram sources, table acces
   assert.equal(outside.rel, 'noopener noreferrer');
   assert.ok(local.every((link) => !link.target));
 });
+
+test('book TOC metadata and review links use the same unique heading IDs', async () => {
+  const renderer = await config.markdown.processor.createRenderer(config.markdown);
+  const { code, metadata } = await renderer.render(
+    '## Notes\n### Notes\n## Summary\n[Back](#notes)',
+    {
+      fileURL: new URL('file:///books/sample.md'),
+    },
+  );
+  const document = new JSDOM(code).window.document;
+  const ids = [...document.querySelectorAll('h2,h3')].map((h) => h.id);
+  assert.deepEqual(ids, ['sample--notes', 'sample--notes-1', 'sample--summary']);
+  assert.deepEqual(
+    metadata.headings.map((h) => h.slug),
+    ids,
+  );
+  assert.equal(document.querySelector('a').hash, '#sample--notes');
+});

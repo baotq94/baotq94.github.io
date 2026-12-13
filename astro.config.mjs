@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sanitize, { defaultSchema } from 'rehype-sanitize';
-import { articleMarkup, site } from './scripts/article-markup.mjs';
+import { articleMarkup, bookHeadingIds, site } from './scripts/article-markup.mjs';
 
 export default defineConfig({
   site,
@@ -24,6 +24,7 @@ export default defineConfig({
           },
         ],
         articleMarkup,
+        bookHeadingIds,
       ],
     }),
   },

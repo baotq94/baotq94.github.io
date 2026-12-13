@@ -11,11 +11,11 @@
 
   interpolate-size: allow-keywords;
 
-  --bg: #fafaf9;
-  --fg: #1c1917;
-  --muted: #57534e;
-  --line: #e7e5e4;
-  --accent: #b4441c;
+  --bg: light-dark(#fafaf9, #111110);
+  --fg: light-dark(#1c1917, #e7e5e4);
+  --muted: light-dark(#57534e, #a8a29e);
+  --line: light-dark(#e7e5e4, #292524);
+  --accent: light-dark(#b4441c, #e8845c);
 
   --font-serif-ja:
     'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'BIZ UDPMincho', 'Noto Serif JP',
@@ -42,14 +42,11 @@
   --duration-collapse: 0.25s;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111110;
-    --fg: #e7e5e4;
-    --muted: #a8a29e;
-    --line: #292524;
-    --accent: #e8845c;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
@@ -123,5 +120,13 @@ a {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+:where(.book, .review :is(h2, h3), .prose :is(h2, h3)) {
+  scroll-margin-top: 6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(:target) {
+    scroll-behavior: smooth;
   }
 }

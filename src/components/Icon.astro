@@ -1,0 +1,33 @@
+---
+interface Props {
+  name: 'search' | 'theme' | 'contents' | 'close';
+}
+const { name } = Astro.props;
+---
+
+<svg
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'search' && (
+    <>
+      <circle cx="10" cy="10" r="6.5" />
+      <path d="m15 15 5 5" />
+    </>
+  )}
+  {name === 'theme' && (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z" />
+    </>
+  )}
+  {name === 'contents' && <path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1" />}
+  {name === 'close' && <path d="m6 6 12 12M18 6 6 18" />}
+</svg>
