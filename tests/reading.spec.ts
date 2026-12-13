@@ -69,3 +69,19 @@ test('theme preference persists and the section menu supports keyboard navigatio
   await expect(link).toHaveAttribute('aria-current', 'location');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('wheel scrolling beside the drawer follows the viewport mode', async ({ page }) => {
+  await page.goto('/blog/passkeys-mobile-banking/');
+  await page.getByRole('button', { name: 'Open table of contents' }).click();
+  const wide = page.viewportSize()!.width >= 1024;
+  const dialog = page.getByRole('dialog');
+  expect(await dialog.evaluate((el) => el.matches(':modal'))).toBe(!wide);
+  await expect(page.locator('html')).toHaveCSS('overflow', wide ? 'visible' : 'hidden');
+  await page.mouse.move(page.viewportSize()!.width - 12, 380);
+  await page.mouse.wheel(0, 640);
+  if (wide) await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  else expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+});
