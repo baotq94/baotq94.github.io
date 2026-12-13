@@ -7,7 +7,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   interpolate-size: allow-keywords;
 
@@ -129,4 +129,7 @@ a {
   html:has(:target) {
     scroll-behavior: smooth;
   }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
 }

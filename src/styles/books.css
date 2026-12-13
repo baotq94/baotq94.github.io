@@ -150,6 +150,3 @@
     }
   }
 }
-.book[open]:has(.contents)::details-content {
-  overflow: visible;
-}

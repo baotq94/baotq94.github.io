@@ -1,3 +1,4 @@
+import { dismissOnBackdrop } from './dialog';
 interface Hit {
   score: number;
   data(): Promise<{ url: string; meta: { title: string }; excerpt: string }>;
@@ -7,6 +8,7 @@ interface SearchIndex {
   search(query: string): Promise<{ results: Hit[] }>;
 }
 const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
+dismissOnBackdrop(dialog);
 const input = document.querySelector<HTMLInputElement>('#search-query')!;
 const searchStatus = document.querySelector<HTMLElement>('#search-status')!;
 const list = document.querySelector<HTMLUListElement>('#search-results')!;
@@ -77,6 +79,7 @@ function open() {
 document.querySelector('#open-search')!.addEventListener('click', open);
 document.querySelector('#close-search')!.addEventListener('click', () => dialog.close());
 document.addEventListener('keydown', (event) => {
+  if (document.querySelector('.toc-panel[open]')) return;
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     open();

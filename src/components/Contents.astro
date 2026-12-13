@@ -6,123 +6,101 @@ interface Props {
   id: string;
 }
 const { headings, id } = Astro.props;
-const eligible = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const eligible = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 {eligible.length >= 3 && (
-  <section class="contents" lang="en" aria-label="Table of contents" data-contents>
-    <div class="contents-inner">
-      <button
-        class="icon-button toc-open"
-        aria-label="Open table of contents"
-        aria-expanded="false"
-        aria-controls={id}
-        title="On this page"
-      >
-        <Icon name="contents" />
+  <dialog class="toc-panel" id={id} aria-labelledby={id + '-title'}>
+    <header>
+      <strong lang="en" id={id + '-title'}>
+        On this page
+      </strong>
+      <button class="icon-button toc-close" aria-label="Close table of contents" autofocus>
+        <Icon name="close" />
       </button>
-      <div class="toc-panel" id={id} hidden>
-        <div class="toc-head">
-          <strong>On this page</strong>
-          <button class="icon-button toc-close" aria-label="Close table of contents">
-            <Icon name="close" />
-          </button>
-        </div>
-        <nav aria-label="Sections">
-          {eligible.map((h) => (
-            <a data-depth={h.depth} href={'#' + encodeURIComponent(h.slug)}>
-              {h.text}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </div>
-  </section>
+    </header>
+    <nav aria-label="Sections">
+      {eligible.map((h) => (
+        <a href={'#' + encodeURIComponent(h.slug)} data-depth={h.depth}>
+          {h.text}
+        </a>
+      ))}
+    </nav>
+  </dialog>
 )}
 <script>
   import '../lib/contents';
 </script>
 <style>
-  .contents {
-    position: sticky;
-    z-index: 2;
-    top: 5.25rem;
-    display: flex;
-    justify-content: flex-end;
-    height: 0;
-    pointer-events: none;
-  }
-  .contents-inner {
-    width: min(15rem, calc((100vw - var(--measure)) / 2 - 4rem));
-    pointer-events: none;
-  }
-  .toc-open,
   .toc-panel {
-    pointer-events: auto;
-    background: var(--bg);
-  }
-  .toc-open {
-    float: right;
-    border: var(--border);
-    border-radius: 6px;
-    width: 38px;
-  }
-  .toc-panel {
-    border-inline-start: var(--border);
-    padding-inline: 0.85rem;
-    max-height: calc(100dvh - 7rem);
-    overflow: auto;
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    width: min(21rem, 85vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-inline-end: var(--border);
+    padding: 0 1.25rem 1.25rem;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(14px);
+    color: var(--fg);
     overscroll-behavior: contain;
+    overflow: auto;
+    transform: translateX(-100%);
+    transition:
+      transform 200ms ease,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
   }
-  .toc-head {
+  .toc-panel[open] {
+    transform: translateX(0);
+  }
+  @starting-style {
+    .toc-panel[open] {
+      transform: translateX(-100%);
+    }
+  }
+  .toc-panel::backdrop {
+    background: rgb(0 0 0 / 0.16);
+  }
+  header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    font-size: var(--text-sm);
+    border-bottom: var(--border);
+    padding: 0.75rem 0;
+    margin-bottom: 0.5rem;
+  }
+  strong {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
   }
   nav {
     display: grid;
-    gap: 0.2rem;
   }
   a {
-    color: var(--muted);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.5rem;
     font-size: var(--text-sm);
-    line-height: 1.35;
-    padding: 0.35rem 0.25rem;
+    line-height: 1.45;
+    color: var(--muted);
     text-decoration: none;
-    overflow-wrap: anywhere;
   }
   a[data-depth='3'] {
-    padding-inline-start: 1rem;
+    padding-inline-start: 1.5rem;
   }
   a:hover,
   a[aria-current] {
-    color: var(--accent);
+    color: var(--fg);
+    text-decoration: underline;
   }
-  [hidden] {
-    display: none;
-  }
-  @media (min-width: 1200px) {
-    :global(.books) .contents-inner {
-      position: absolute;
-      left: calc(100% + 1rem);
-    }
-  }
-  @media (max-width: 1199px) {
-    .contents {
-      top: 4.8rem;
-    }
-    .contents-inner {
-      width: auto;
-    }
+  @media (prefers-reduced-motion: reduce) {
     .toc-panel {
-      width: min(18rem, calc(100vw - 3rem));
-      max-height: 60dvh;
-      border: var(--border);
-      border-radius: 8px;
-      padding-bottom: 0.6rem;
-      box-shadow: 0 5px 20px #0002;
+      transition: none;
     }
   }
 </style>

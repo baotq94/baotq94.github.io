@@ -15,6 +15,9 @@ test('keyboard search opens the selected book and survives a direct visit', asyn
   await page.keyboard.press('Control+k');
   const query = page.getByRole('searchbox');
   await expect(query).toBeFocused();
+  await page.mouse.click(3, 3);
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.keyboard.press('Control+k');
   await query.fill('Hoàng Tử Bé');
   const result = page.locator('#search-results a[href="/books/#hoang-tu-be"]');
   await expect(result).toContainText('Hoàng Tử Bé');
@@ -35,25 +38,22 @@ test('keyboard search opens the selected book and survives a direct visit', asyn
 
 test('theme preference persists and the section menu supports keyboard navigation', async ({
   page,
-}, info) => {
+}) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/blog/passkeys-mobile-banking/');
-  const theme = page.getByRole('button', { name: 'Choose theme' });
-  await theme.click();
-  await page.getByRole('radio', { name: 'Light' }).check();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 249)');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.reload();
-  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
-  await theme.click();
-  await page.getByRole('radio', { name: 'System' }).check();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 17, 16)');
-  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 249)');
   const open = page.getByRole('button', { name: 'Open table of contents' });
   const close = page.getByRole('button', { name: 'Close table of contents' });
-  if (Number(info.project.name) < 1200) await open.click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await open.click();
+  await expect(page.getByRole('dialog')).toHaveCSS('left', '0px');
   await close.click();
-  await page.reload();
-  await expect(open).toBeVisible();
+  await expect(open).toBeFocused();
   await open.focus();
   await page.keyboard.press('Enter');
   await expect(close).toBeFocused();
@@ -63,6 +63,9 @@ test('theme preference persists and the section menu supports keyboard navigatio
   const link = page.locator('.toc-panel a').nth(2);
   await link.focus();
   await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page).toHaveURL(/#/);
+  await open.click();
   await expect(link).toHaveAttribute('aria-current', 'location');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

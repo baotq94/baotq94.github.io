@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import HeaderControls from '../components/HeaderControls.astro';
 import '../styles/controls.css';
 import '../styles/base.css';
@@ -53,9 +54,22 @@ const links = [
   <body>
     <div class:list={['shell', { 'article-shell': article }]}>
       <header class="site-header">
-        <a class="site-name" href="/">
-          baotq94
-        </a>
+        <div class="header-brand">
+          <button
+            hidden
+            class="icon-button"
+            id="open-contents"
+            aria-label="Open table of contents"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            title="Table of contents"
+          >
+            <Icon name="contents" />
+          </button>
+          <a class="site-name" href="/">
+            baotq94
+          </a>
+        </div>
         <nav aria-label="Main">
           {links.map(({ href, label }) => (
             <a

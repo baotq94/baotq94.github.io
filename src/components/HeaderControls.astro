@@ -11,28 +11,19 @@ import Icon from './Icon.astro';
 >
   <Icon name="search" />
 </button>
-<div class="theme-control">
-  <button
-    class="icon-button"
-    id="theme-button"
-    popovertarget="theme-options"
-    aria-label="Choose theme"
-    title="Choose theme"
-  >
-    <Icon name="theme" />
-  </button>
-  <div id="theme-options" popover>
-    <fieldset>
-      <legend>Theme</legend>
-      {['System', 'Light', 'Dark'].map((label) => (
-        <label>
-          <input type="radio" name="theme" value={label.toLowerCase()} />
-          {label}
-        </label>
-      ))}
-    </fieldset>
-  </div>
-</div>
+<button
+  class="icon-button"
+  id="theme-button"
+  aria-label="Switch to dark theme"
+  title="Switch to dark theme"
+>
+  <span class="to-dark">
+    <Icon name="moon" />
+  </span>
+  <span class="to-light">
+    <Icon name="sun" />
+  </span>
+</button>
 <dialog id="search-dialog" aria-label="Search posts and books">
   <div class="search-bar">
     <Icon name="search" />
@@ -52,17 +43,22 @@ import Icon from './Icon.astro';
 </dialog>
 <script>
   import '../lib/search';
-  const radios = document.querySelectorAll<HTMLInputElement>('#theme-options input');
-  const current = document.documentElement.dataset.theme ?? 'system';
-  for (const radio of radios) {
-    radio.checked = radio.value === current;
-    radio.addEventListener('change', () => {
-      document.documentElement.dataset.theme = radio.value;
-      try {
-        localStorage.setItem('theme', radio.value);
-      } catch {}
-      document.querySelector<HTMLElement>('#theme-options')?.hidePopover();
-      document.querySelector<HTMLButtonElement>('#theme-button')?.focus();
-    });
+  const button = document.querySelector<HTMLButtonElement>('#theme-button')!;
+  function label() {
+    const action =
+      document.documentElement.dataset.theme === 'dark'
+        ? 'Switch to light theme'
+        : 'Switch to dark theme';
+    button.setAttribute('aria-label', action);
+    button.title = action;
   }
+  label();
+  button.addEventListener('click', () => {
+    const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = mode;
+    try {
+      localStorage.setItem('theme', mode);
+    } catch {}
+    label();
+  });
 </script>

@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'search' | 'theme' | 'contents' | 'close';
+  name: 'search' | 'sun' | 'moon' | 'contents' | 'close';
 }
 const { name } = Astro.props;
 ---
@@ -22,12 +22,13 @@ const { name } = Astro.props;
       <path d="m15 15 5 5" />
     </>
   )}
-  {name === 'theme' && (
+  {name === 'sun' && (
     <>
-      <circle cx="12" cy="12" r="8" />
-      <path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
     </>
   )}
-  {name === 'contents' && <path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1" />}
+  {name === 'moon' && <path d="M20 14.2A8.6 8.6 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" />}
+  {name === 'contents' && <path d="M3 6h18M3 12h18M3 18h18" />}
   {name === 'close' && <path d="m6 6 12 12M18 6 6 18" />}
 </svg>
