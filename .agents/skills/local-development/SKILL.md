@@ -29,7 +29,7 @@ Choose checks that exercise the affected behavior and run required repository ch
 | Every change                               | `git diff --check` and `npm run format:check`                                               |
 | Posts, books, or parser behavior           | `npm run test:posts`                                                                        |
 | Astro components                           | `npm run check` and `npm run build`                                                         |
-| Routes, prerendering, or deployment output | `npm run build`; inspect the affected static output                                         |
+| Routes, prerendering, or deployment output | `npm run build`; run `npm run test:artifact` and `npm run test:browser`                     |
 | Visible UI                                 | Preview locally and check the affected interactions, viewport sizes, and language rendering |
 
 Add regression tests for meaningful changed behavior. Documentation-only edits need formatting and content/link review rather than unrelated runtime tests. Fix failures caused by the change and rerun the affected checks; distinguish unrelated baseline failures. Report unavailable checks as blocked, never passed.

@@ -56,5 +56,5 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-contents]')) {
     });
   }
   const observer = new IntersectionObserver(update, { rootMargin: '-8% 0px -68% 0px' });
-  headings.forEach((h) => observer.observe(h));
+  for (const heading of headings) observer.observe(heading);
 }

@@ -7,6 +7,7 @@ interface Props {
   title?: string;
   description?: string;
   article?: boolean;
+  noindex?: boolean;
 }
 const {
   title = 'baotq94',
@@ -32,7 +33,12 @@ const links = [
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {Astro.props.noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    )}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="preload"
       href="/fonts/source-serif-4.woff2"

@@ -33,10 +33,11 @@ async function search() {
   if (!query) return;
   searchStatus.textContent = 'Searching…';
   try {
-    const engines = await (loading ??= indexes().catch((error) => {
+    loading ??= indexes().catch((error) => {
       loading = undefined;
       throw error;
-    }));
+    });
+    const engines = await loading;
     if (id !== revision) return;
     const groups = await Promise.all(engines.map((engine) => engine.search(query)));
     const hits = groups.flatMap((group) => group.results).sort((a, b) => b.score - a.score);

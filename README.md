@@ -1,3 +1,7 @@
+# baotq94.github.io
+
+A static Astro personal site. Posts and books live in Markdown collections. GitHub Pages serves the generated HTML and Pagefind search files.
+
 ## Local commands
 
 Use Node.js 24 and install dependencies with `npm ci`.
@@ -47,6 +51,8 @@ flowchart TD
 
 ## Books
 
+Create one `books/<slug>.md` file per book. Its filename is the link target at `/books/#<slug>`. Put the optional review below the front matter. Books are grouped by finish year and ordered by `order`, then by finish date.
+
 ```yaml
 ---
 title: Clean Architecture # required, text
@@ -62,9 +68,39 @@ lang: vi # optional, language tag (default en)
 My review. Optional.
 ```
 
-## Deploy
+## Production checks
 
-`.github/workflows/deploy.yml` runs `npm ci` → `npm run build` → GitHub Pages when:
+Run these from a clean checkout using Node.js 24:
 
-- anything is pushed to `main` (a direct push, or merging a PR into `main`)
-- it's started by hand: Actions tab → _Deploy to GitHub Pages_ → _Run workflow_
+```sh
+npm ci
+npm run format:check
+npm run lint
+npm run check
+npm test
+npm run build
+npm run test:artifact
+npx playwright install chromium
+npm run test:browser
+```
+
+The artifact check verifies routes, internal links, canonicals, sitemap URLs, list order,
+and the destinations inside the compressed search index. Browser tests serve that build on
+port 4387 and exercise keyboard search, book links, theme persistence, and the table of
+contents at mobile, tablet, and desktop widths.
+
+## GitHub Pages deployment and rollback
+
+In repository **Settings → Pages**, select **GitHub Actions** as the build source.
+The CI workflow uses the official Astro action to build and upload the verified
+`dist/` directory. Pull requests run verification. A push to `main` that passes
+verification also deploys that artifact to <https://baotq94.github.io/>.
+
+After the migration is approved, push the feature branch, open a pull request into
+`main`, and merge after verification passes. Check the Actions deployment result,
+then open a post, perform a book search, and visit an unknown URL on the live site.
+
+To roll back a release, open a revert pull request against `main` for its merge
+or squash commit. Reverting the initial migration restores the previous Angular
+build and its deployment workflow together. Review the revert, merge after CI
+passes, then verify the Pages deployment and the affected URLs.

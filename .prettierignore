@@ -1,7 +1,6 @@
 # Build output
 dist/
 .astro/
-.angular/
 prompt/
 
 # Managed by npm
@@ -9,3 +8,5 @@ package-lock.json
 
 # Test fixtures are byte-sensitive (some are intentionally malformed)
 scripts/test/fixtures/
+test-results/
+playwright-report/

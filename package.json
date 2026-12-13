@@ -10,12 +10,16 @@
     "test:posts": "npm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "postbuild": "node scripts/build-search.mjs"
+    "postbuild": "node scripts/build-search.mjs",
+    "lint": "biome lint --skip=style src/lib src/content.config.ts scripts tests astro.config.mjs playwright.config.ts",
+    "test:artifact": "node scripts/check-artifact.mjs",
+    "test:browser": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.1",
     "mermaid": "^12.1.0",
     "rehype-sanitize": "^6.0.0",
@@ -29,6 +33,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^24",
     "jsdom": "^28.0.0",
     "pagefind": "^1.6.0",

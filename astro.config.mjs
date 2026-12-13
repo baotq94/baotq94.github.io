@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sanitize, { defaultSchema } from 'rehype-sanitize';
@@ -5,6 +6,7 @@ import { articleMarkup, bookHeadingIds, site } from './scripts/article-markup.mj
 
 export default defineConfig({
   site,
+  integrations: [sitemap()],
   output: 'static',
   trailingSlash: 'always',
   markdown: {
