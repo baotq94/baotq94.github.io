@@ -101,6 +101,6 @@ After the migration is approved, push the feature branch, open a pull request in
 then open a post, perform a book search, and visit an unknown URL on the live site.
 
 To roll back a release, open a revert pull request against `main` for its merge
-or squash commit. Reverting the initial migration restores the previous Angular
-build and its deployment workflow together. Review the revert, merge after CI
+or squash commit. Reverting the initial migration restores the previous build
+and its deployment workflow together. Review the revert, merge after CI
 passes, then verify the Pages deployment and the affected URLs.

@@ -18,6 +18,14 @@ test('keyboard search opens the selected book and survives a direct visit', asyn
   await page.mouse.click(3, 3);
   await expect(page.getByRole('dialog')).toBeHidden();
   await page.keyboard.press('Control+k');
+  await query.fill('aaaa');
+  await expect(query).toHaveAttribute('type', 'text');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button')).toHaveCount(1);
+  await dialog.getByRole('button', { name: 'Close search' }).click();
+  await expect(dialog).toBeHidden();
+  await page.keyboard.press('Control+k');
+  await expect(query).toHaveValue('');
   await query.fill('Hoàng Tử Bé');
   const result = page.locator('#search-results a[href="/books/#hoang-tu-be"]');
   await expect(result).toContainText('Hoàng Tử Bé');
