@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Card from './Card.astro';
+import { slug, postMeta } from '../lib/content';
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+const { posts } = Astro.props;
+---
+
+{posts.map((post) => (
+  <Card {...post.data} href={'/blog/' + slug(post) + '/'} meta={postMeta(post)} />
+))}
+{posts.length === 0 && <p class="empty">No posts yet.</p>}

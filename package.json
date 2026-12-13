@@ -2,33 +2,29 @@
   "name": "baotq94.github.io",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test scripts/test/*.test.mjs",
+    "test:posts": "npm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "posts": "node scripts/build-posts.mjs",
-    "test:posts": "node --test \"scripts/test/*.test.mjs\"",
-    "prestart": "npm run posts",
-    "start": "ng serve",
-    "prebuild": "npm run posts",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "pretest": "npm run test:posts",
-    "test": "ng test"
+    "postbuild": "node scripts/build-search.mjs",
+    "lint": "biome lint --skip=style src/lib src/content.config.ts scripts tests astro.config.mjs playwright.config.ts",
+    "test:artifact": "node scripts/check-artifact.mjs",
+    "test:browser": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
   "dependencies": {
-    "@angular/common": "^22.1.0",
-    "@angular/compiler": "^22.1.0",
-    "@angular/core": "^22.1.0",
-    "@angular/forms": "^22.1.0",
-    "@angular/platform-browser": "^22.1.0",
-    "@angular/platform-server": "^22.1.0",
-    "@angular/router": "^22.1.0",
-    "@angular/ssr": "^22.1.8",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
     "mermaid": "^12.1.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "rehype-sanitize": "^6.0.0",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "mermaid": {
@@ -36,15 +32,15 @@
     }
   },
   "devDependencies": {
-    "@angular/build": "^22.1.8",
-    "@angular/cli": "^22.1.8",
-    "@angular/compiler-cli": "^22.1.0",
-    "@types/node": "^20.17.19",
-    "gray-matter": "^4.0.3",
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24",
     "jsdom": "^28.0.0",
-    "marked": "^18.0.13",
+    "pagefind": "^1.6.0",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2",
-    "vitest": "^4.0.8"
-  }
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  },
+  "type": "module"
 }

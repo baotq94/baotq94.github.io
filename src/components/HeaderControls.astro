@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  class="icon-button"
+  id="open-search"
+  aria-label="Search"
+  title="Search (⌘K / Ctrl+K)"
+  aria-haspopup="dialog"
+>
+  <Icon name="search" />
+</button>
+<button
+  class="icon-button"
+  id="theme-button"
+  aria-label="Switch to dark theme"
+  title="Switch to dark theme"
+>
+  <span class="to-dark">
+    <Icon name="moon" />
+  </span>
+  <span class="to-light">
+    <Icon name="sun" />
+  </span>
+</button>
+<dialog id="search-dialog" aria-label="Search posts and books">
+  <div class="search-bar">
+    <Icon name="search" />
+    <input
+      type="text"
+      role="searchbox"
+      enterkeyhint="search"
+      id="search-query"
+      aria-label="Search posts and books"
+      placeholder="Search posts and books"
+      autocomplete="off"
+    />
+    <button class="icon-button" id="close-search" aria-label="Close search">
+      <Icon name="close" />
+    </button>
+  </div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results"></ul>
+</dialog>
+<script>
+  import '../lib/search';
+  const button = document.querySelector<HTMLButtonElement>('#theme-button')!;
+  function label() {
+    const action =
+      document.documentElement.dataset.theme === 'dark'
+        ? 'Switch to light theme'
+        : 'Switch to dark theme';
+    button.setAttribute('aria-label', action);
+    button.title = action;
+  }
+  label();
+  button.addEventListener('click', () => {
+    const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = mode;
+    try {
+      localStorage.setItem('theme', mode);
+    } catch {}
+    label();
+  });
+</script>

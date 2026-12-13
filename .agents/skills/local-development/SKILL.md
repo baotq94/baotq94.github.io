@@ -15,10 +15,10 @@ description: Develop a feature or fix locally from an idea through repository ve
 ## Implement
 
 - Make the smallest coherent change using existing patterns. Preserve unrelated user edits and avoid speculative abstractions or dependencies.
-- This site uses standalone Angular components, lazy routes, SCSS, and static prerendering. Keep browser APIs compatible with prerendering and update client/server routes together when needed.
-- Edit content in `posts/**/*.md` and `books/*.md`, following the front-matter rules in `README.md`. Regenerate JSON with `npm run posts`; never hand-edit or commit generated `public/posts.json` or `public/books.json`.
+- This static Astro site uses file-based routes, Content Collections and vanilla CSS. Keep browser-only enhancements compatible with static HTML.
+- Edit content in `posts/**/*.md` and `books/*.md`, following the front-matter rules in `README.md`. The collections load Markdown directly.
 - Use npm and the committed lockfile. CI runs Node.js 24. Follow `.prettierrc`; format only the files changed by the task.
-- Keep secrets out of source and client assets. Preserve Angular's HTML sanitization when rendering Markdown.
+- Keep secrets out of source and client assets. Preserve build-time HTML sanitization when rendering Markdown.
 
 ## Test
 
@@ -28,8 +28,8 @@ Choose checks that exercise the affected behavior and run required repository ch
 | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | Every change                               | `git diff --check` and `npm run format:check`                                               |
 | Posts, books, or parser behavior           | `npm run test:posts`                                                                        |
-| Angular behavior                           | `npm test -- --watch=false` and `npm run build`                                             |
-| Routes, prerendering, or deployment output | `npm run build`; inspect the affected static output                                         |
+| Astro components                           | `npm run check` and `npm run build`                                                         |
+| Routes, prerendering, or deployment output | `npm run build`; run `npm run test:artifact` and `npm run test:browser`                     |
 | Visible UI                                 | Preview locally and check the affected interactions, viewport sizes, and language rendering |
 
 Add regression tests for meaningful changed behavior. Documentation-only edits need formatting and content/link review rather than unrelated runtime tests. Fix failures caused by the change and rerun the affected checks; distinguish unrelated baseline failures. Report unavailable checks as blocked, never passed.

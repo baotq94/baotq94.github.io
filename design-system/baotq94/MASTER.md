@@ -25,7 +25,7 @@ then deliberately cut down. What was dropped and why:
 
 ## Color tokens
 
-Defined once in `src/styles.scss` on `:root`; dark values swap in under `prefers-color-scheme: dark`.
+Defined once in `src/styles/base.css` on `:root`; `color-scheme` selects the light or dark palette.
 Components use tokens only — never raw hex.
 
 | Token      | Light     | Dark      | Use                        |

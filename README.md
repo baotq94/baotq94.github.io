@@ -1,19 +1,20 @@
+# baotq94.github.io
+
+A static Astro personal site. Posts and books live in Markdown collections. GitHub Pages serves the generated HTML and Pagefind search files.
+
 ## Local commands
 
-| Command         | When                                                                                   |
-| --------------- | -------------------------------------------------------------------------------------- |
-| `npm start`     | Developing. Dev server at <http://localhost:4200/>, reloads on save in `src/`          |
-| `npm test`      | Before pushing. Posts pipeline tests, then Angular unit tests                          |
-| `npm run build` | Checking the real output. Builds and prerenders into `dist/baotq94.github.io/browser/` |
+Use Node.js 24 and install dependencies with `npm ci`.
 
-Edited a post while `npm start` is running? Run `npm run posts` in another terminal (triggers `scripts/build-posts.mjs`); the page reloads.
+| Command           | Purpose                                                     |
+| ----------------- | ----------------------------------------------------------- |
+| `npm start`       | Run the Astro development server with live content updates. |
+| `npm test`        | Check schemas, Markdown rendering, and content behavior.    |
+| `npm run check`   | Check TypeScript and Astro components.                      |
+| `npm run build`   | Build the static site in `dist/`.                           |
+| `npm run preview` | Serve the production build locally.                         |
 
-### Check the real static output GitHub Pages
-
-```bash
-npm run build
-npx http-server dist/baotq94.github.io/browser -p 8080 -c-1
-```
+To try full-text search locally, run `npm run build` followed by `npm run preview`. The build generates the Pagefind indexes from published article and book content.
 
 ## Posts
 
@@ -21,7 +22,7 @@ Organize posts in `posts/Backend/`, `posts/Cloud/`, `posts/Building/`, and `post
 The loader reads Markdown recursively. Filenames must be unique across folders because URLs use
 `/blog/<file name without .md>/`. Use `excerpt` for the description; the body is optional.
 Set `status: draft` while writing, then change it to `status: post` to publish. Drafts are validated
-but excluded from the generated JSON, listings, and prerendered pages.
+but excluded from listings and production pages.
 
 ```yaml
 ---
@@ -50,6 +51,8 @@ flowchart TD
 
 ## Books
 
+Create one `books/<slug>.md` file per book. Its filename is the link target at `/books/#<slug>`. Put the optional review below the front matter. Books are grouped by finish year and ordered by `order`, then by finish date.
+
 ```yaml
 ---
 title: Clean Architecture # required, text
@@ -65,9 +68,39 @@ lang: vi # optional, language tag (default en)
 My review. Optional.
 ```
 
-## Deploy
+## Production checks
 
-`.github/workflows/deploy.yml` runs `npm ci` → `npm run build` → GitHub Pages when:
+Run these from a clean checkout using Node.js 24:
 
-- anything is pushed to `main` (a direct push, or merging a PR into `main`)
-- it's started by hand: Actions tab → _Deploy to GitHub Pages_ → _Run workflow_
+```sh
+npm ci
+npm run format:check
+npm run lint
+npm run check
+npm test
+npm run build
+npm run test:artifact
+npx playwright install chromium
+npm run test:browser
+```
+
+The artifact check verifies routes, internal links, canonicals, sitemap URLs, list order,
+and the destinations inside the compressed search index. Browser tests serve that build on
+port 4387 and exercise keyboard search, book links, theme persistence, and the table of
+contents at mobile, tablet, and desktop widths.
+
+## GitHub Pages deployment and rollback
+
+In repository **Settings → Pages**, select **GitHub Actions** as the build source.
+The CI workflow uses the official Astro action to build and upload the verified
+`dist/` directory. Pull requests run verification. A push to `main` that passes
+verification also deploys that artifact to <https://baotq94.github.io/>.
+
+After the migration is approved, push the feature branch, open a pull request into
+`main`, and merge after verification passes. Check the Actions deployment result,
+then open a post, perform a book search, and visit an unknown URL on the live site.
+
+To roll back a release, open a revert pull request against `main` for its merge
+or squash commit. Reverting the initial migration restores the previous build
+and its deployment workflow together. Review the revert, merge after CI
+passes, then verify the Pages deployment and the affected URLs.

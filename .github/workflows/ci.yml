@@ -5,26 +5,41 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         with:
           node-version: 24
-          cache: npm
+          build-cmd: |
+            git diff --exit-code -- package-lock.json
+            npm run format:check
+            npm run lint
+            npm run check
+            npm test
+            npm run build
+            npm run test:artifact
+            npx playwright install --with-deps chromium
+            npm run test:browser
 
-      - run: npm ci
-
-      # Fails if anything drifts from .prettierrc. Fix locally with `npm run format`.
-      - name: Check formatting
-        run: npm run format:check
-
-      - name: Test post/book parsers
-        run: npm run test:posts
-
-      # `prebuild` regenerates public/posts.json from posts/*.md
-      - name: Build
-        run: npm run build
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

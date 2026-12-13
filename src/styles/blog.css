@@ -1,0 +1,7 @@
+.blog {
+  .empty {
+    color: var(--muted);
+    padding-block: var(--space-4);
+    border-top: var(--border);
+  }
+}

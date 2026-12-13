@@ -3,16 +3,11 @@
   "singleQuote": true,
   "overrides": [
     {
-      "files": "*.html",
-      "options": {
-        "parser": "angular"
-      }
-    },
-    {
       "files": "*.md",
       "options": {
         "singleQuote": false
       }
     }
-  ]
+  ],
+  "plugins": ["prettier-plugin-astro"]
 }
