@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import { publishedPosts, slug, postMeta } from '../../lib/content';
+import Site from '../../layouts/Site.astro';
+import '../../styles/post.css';
+export async function getStaticPaths() {
+  return (await publishedPosts()).map((post) => ({
+    params: { slug: slug(post) },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { title, excerpt, lang } = post.data;
+const { Content } = await render(post);
+---
+
+<Site title={title + ' · baotq94'} description={excerpt || undefined} article>
+  <div class="post">
+    <p class="back">
+      <a href="/blog/">← All posts</a>
+    </p>
+    <article lang={lang}>
+      <header class="head">
+        <p class="meta">{postMeta(post)}</p>
+        <h1>{title}</h1>
+        {excerpt && <p class="lede">{excerpt}</p>}
+      </header>
+      {post.body?.trim() ? (
+        <div class="prose">
+          <Content />
+        </div>
+      ) : (
+        <p class="empty" lang="en">
+          Full post coming soon.
+        </p>
+      )}
+    </article>
+  </div>
+</Site>
+<script>
+  import '../../lib/diagrams';
+</script>

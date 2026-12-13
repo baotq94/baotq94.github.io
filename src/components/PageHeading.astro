@@ -1,0 +1,26 @@
+---
+interface Props {
+  title: string;
+  lede?: string;
+}
+const { title, lede } = Astro.props;
+---
+
+<header>
+  <h1>{title}</h1>
+  {lede && <p>{lede}</p>}
+</header>
+<style>
+  header {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+  h1 {
+    font-size: var(--text-2xl);
+  }
+  p {
+    color: var(--muted);
+    font-size: var(--text-lg);
+  }
+</style>

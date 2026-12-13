@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import PostCards from '../../components/PostCards.astro';
+import { publishedPosts } from '../../lib/content';
+import '../../styles/blog.css';
+---
+
+<Site title="Blog · baotq94">
+  <div class="blog">
+    <PageHeading title="Blog" />
+    <PostCards posts={await publishedPosts()} />
+  </div>
+</Site>

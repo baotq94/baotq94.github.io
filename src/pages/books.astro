@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import PageHeading from '../components/PageHeading.astro';
+import Card from '../components/Card.astro';
+import { bookYears } from '../lib/content';
+import '../styles/books.css';
+const years = await bookYears();
+---
+
+<Site title="Books · baotq94">
+  <div class="books">
+    <PageHeading title="Books" lede="Books I've read, with short notes on what stuck." />
+    {Array.from(years, ([year, books]) => (
+      <section class="year" aria-labelledby={'year-' + year}>
+        <h2 id={'year-' + year}>{year}</h2>
+        <ul role="list">
+          {books.map(async (book) => {
+            const { lang, title, author, rating, summary, link } = book.data;
+            const { Content } = await render(book);
+            return (
+              <li>
+                <details class="book" lang={lang}>
+                  <summary>
+                    <span class="chevron" aria-hidden="true"></span>
+                    <h3 class="title">{title}</h3>
+                    {author && <span class="author">{author}</span>}
+                    {rating && (
+                      <span class="rating" lang="en">
+                        <span aria-hidden="true">
+                          {'★'.repeat(rating)}
+                          <span class="unfilled">{'☆'.repeat(5 - rating)}</span>
+                        </span>
+                        <span class="visually-hidden">, rated {rating} out of 5</span>
+                      </span>
+                    )}
+                  </summary>
+                  <div class="body">
+                    <p>{summary}</p>
+                    {link && (
+                      <p class="link" lang="en">
+                        <a href={link} target="_blank" rel="noopener">
+                          {new URL(link).hostname.replace(/^www\./, '')}
+                          <span class="visually-hidden"> (opens in a new tab)</span>
+                        </a>
+                      </p>
+                    )}
+                    {book.body?.trim() && (
+                      <div class="review">
+                        <Content />
+                      </div>
+                    )}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+    {years.size === 0 && (
+      <Card
+        title="Coming soon"
+        excerpt="Nothing here yet. In the meantime, the blog has related posts."
+      />
+    )}
+  </div>
+</Site>

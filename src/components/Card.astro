@@ -1,0 +1,17 @@
+---
+import '../styles/card.css';
+interface Props {
+  title: string;
+  href?: string;
+  meta?: string;
+  excerpt?: string;
+  lang?: string;
+}
+const { title, href, meta, excerpt, lang } = Astro.props;
+---
+
+<article class="card" lang={lang}>
+  {meta && <p class="meta">{meta}</p>}
+  <h3 class="title">{href ? <a href={href}>{title}</a> : title}</h3>
+  {excerpt && <p class="excerpt">{excerpt}</p>}
+</article>

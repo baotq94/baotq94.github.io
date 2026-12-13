@@ -25,6 +25,6 @@ jobs:
       - name: Test post/book parsers
         run: npm run test:posts
 
-      # `prebuild` regenerates public/posts.json from posts/*.md
+      - run: npm run check
       - name: Build
         run: npm run build

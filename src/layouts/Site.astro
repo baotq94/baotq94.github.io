@@ -1,0 +1,68 @@
+---
+import '../styles/base.css';
+import '../styles/shell.css';
+interface Props {
+  title?: string;
+  description?: string;
+  article?: boolean;
+}
+const {
+  title = 'baotq94',
+  description = 'Notes on engineering and books.',
+  article = false,
+} = Astro.props;
+const links = [
+  { href: '/blog/', label: 'Blog' },
+  { href: '/books/', label: 'Books' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link
+      rel="preload"
+      href="/fonts/source-serif-4.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div class:list={['shell', { 'article-shell': article }]}>
+      <header class="site-header">
+        <a class="site-name" href="/">
+          baotq94
+        </a>
+        <nav aria-label="Main">
+          {links.map(({ href, label }) => (
+            <a
+              href={href}
+              class:list={{ active: Astro.url.pathname.startsWith(href) }}
+              aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <span>© {new Date().getFullYear()} baotq94</span>
+        <a href="https://www.linkedin.com/in/baotq94" target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

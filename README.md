@@ -1,19 +1,14 @@
 ## Local commands
 
-| Command         | When                                                                                   |
-| --------------- | -------------------------------------------------------------------------------------- |
-| `npm start`     | Developing. Dev server at <http://localhost:4200/>, reloads on save in `src/`          |
-| `npm test`      | Before pushing. Posts pipeline tests, then Angular unit tests                          |
-| `npm run build` | Checking the real output. Builds and prerenders into `dist/baotq94.github.io/browser/` |
+Use Node.js 24 and install dependencies with `npm ci`.
 
-Edited a post while `npm start` is running? Run `npm run posts` in another terminal (triggers `scripts/build-posts.mjs`); the page reloads.
-
-### Check the real static output GitHub Pages
-
-```bash
-npm run build
-npx http-server dist/baotq94.github.io/browser -p 8080 -c-1
-```
+| Command           | Purpose                                                     |
+| ----------------- | ----------------------------------------------------------- |
+| `npm start`       | Run the Astro development server with live content updates. |
+| `npm test`        | Check schemas, Markdown rendering, and content behavior.    |
+| `npm run check`   | Check TypeScript and Astro components.                      |
+| `npm run build`   | Build the static site in `dist/`.                           |
+| `npm run preview` | Serve the production build locally.                         |
 
 ## Posts
 
@@ -21,7 +16,7 @@ Organize posts in `posts/Backend/`, `posts/Cloud/`, `posts/Building/`, and `post
 The loader reads Markdown recursively. Filenames must be unique across folders because URLs use
 `/blog/<file name without .md>/`. Use `excerpt` for the description; the body is optional.
 Set `status: draft` while writing, then change it to `status: post` to publish. Drafts are validated
-but excluded from the generated JSON, listings, and prerendered pages.
+but excluded from listings and production pages.
 
 ```yaml
 ---
