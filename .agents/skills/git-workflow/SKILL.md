@@ -1,37 +1,38 @@
 ---
 name: git-workflow
-description: Follow repository Git conventions when creating branches, committing, pushing, opening pull requests, or merging an approved change.
+description: Commit, push, open a pull request, or merge when the user requests that action.
 ---
 
 # Git workflow
 
-## Conventions
+## Identify the requested action
 
-- Use English Conventional Commits: `feat`, `fix`, `chore`, `docs`, `refactor`, or `test`, with an optional scope.
-- Use lowercase English branch names with hyphens, such as `feat/book-search` or `chore/update-docs`.
-- Deliver changes on a topic branch with a PR targeting `main`; do not push directly to `main`.
-- Follow explicit user choices and more specific repository instructions when they differ from these defaults.
+During editing and review, leave changes in the working tree. Apply delivery instructions to the changes the user has identified. If the user requests several actions together, carry them through in order.
 
-## Branch and commit
+| Request   | Finish when                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| Commit    | The requested changes are committed locally.                                                                       |
+| Push      | The intended commits are on the remote feature branch. Pushing also updates any open PR for that branch.           |
+| Open a PR | The feature branch is pushed and a PR targeting `main` is open. Reuse an existing PR for the same branch and base. |
+| Merge     | The requested PR has passed required checks and reviews, and GitHub confirms the merge.                            |
 
-1. Inspect the current branch, working tree, diff, and remote. Preserve unrelated user changes.
-2. For a new task, fetch `origin` and branch from current `origin/main`. For an existing task, continue its topic branch. If local changes conflict with the base, resolve within scope without discarding them.
-3. Review the final diff for scope, secrets, and generated files. Run the checks appropriate to the changes and `git diff --check`.
-4. Stage named files or selected hunks, inspect the staged diff, then commit a coherent change. Include user edits only when the requested review/delivery covers them.
+## Prepare the commit
 
-## Push and PR
+1. Inspect the current branch, remote, and staged and unstaged diffs. Preserve unrelated work, including changes the user has already staged.
+2. Continue on the existing feature branch for the task. When creating a new branch, fetch `origin` and start from `origin/main`. Use a lowercase name such as `feat/book-search`.
+3. Review the intended changes for scope, secrets, and accidental generated files. Run the relevant [local development checks](../local-development/SKILL.md#verify-the-result).
+4. Stage the files or hunks belonging to the request and inspect the staged diff. Use an English Conventional Commit message such as `docs: clarify local setup`. Supported types are `feat`, `fix`, `chore`, `docs`, `refactor`, and `test`, with an optional scope.
 
-1. Push only when the user requested delivery or already authorized it. Use `git push -u origin <branch>` for the first push; avoid force-pushing shared history.
-2. Reuse a PR for the branch if one exists; otherwise create one targeting `main` using `gh` or an available GitHub tool.
-3. Lead the PR description with the problem and resulting behavior, then record actual validation and any remaining limitation. Keep Git metadata in English.
-4. When using `gh`, put multiline PR text in a temporary file and pass `--body-file`.
-5. Check remote PR state and required CI. Fix failures attributable to this change; report permission, service, or unrelated failures without claiming success.
-6. Report the branch, commit, PR link, and checks. If a remote operation fails ambiguously, inspect remote state before retrying to avoid duplicate delivery.
+## Push or open a pull request
 
-## Merge when requested
+Inspect the outgoing commits before pushing. For the first push, use `git push -u origin <branch>`. Deliver changes to `main` through a pull request and preserve shared branch history.
 
-- Creating or pushing a PR does not authorize merging it. If the user has requested a merge, proceed once the PR is concrete and required checks/reviews pass.
-- Confirm the PR targets `main`, inspect its final diff and head commit, and honor branch protection. Do not merge with unresolved blocking reviews or failed required checks.
-- Use the repository's configured merge method; prefer squash if several methods are allowed and no preference is specified.
-- Verify the merged state. Synchronize local `main` only when the working tree permits a safe fast-forward; preserve pending work.
-- In this repository, merging to `main` triggers GitHub Pages deployment. Report merge and deployment status separately.
+For a requested PR, summarize the change and the checks actually run in English. With `gh pr create`, pass multiline descriptions using `--body-file`. Verify the PR's head, base, and CI status. If a remote operation returns an ambiguous result, check GitHub before retrying.
+
+## Merge a requested pull request
+
+1. Confirm the PR targets `main`, inspect the final diff and head commit, and verify required checks and reviews for that revision. Resolve blocking failures within scope and respect branch protection.
+2. Use the repository's configured merge method. Prefer squash when several methods are available and the user has expressed no preference.
+3. Verify the merge on GitHub. Fast-forward local `main` when the working tree permits it. Merging triggers GitHub Pages deployment, so report deployment status separately from the merge.
+
+Report the branch, commit, PR link, and check results as applicable to the requested action.

@@ -1,42 +1,38 @@
 ---
 name: local-development
-description: Develop a feature or fix locally from an idea through repository verification, implementation, testing, review, and a concise evidence-based report.
+description: Make and verify local changes to this Astro site.
 ---
 
 # Local development
 
-## Idea and verification
+## Understand the request
 
-- Turn the request into concrete expected behavior and a small set of acceptance criteria. For a bug, reproduce it or identify direct evidence before choosing the fix.
-- Read applicable `AGENTS.md`, relevant source, existing tests, and package scripts. Verify assumptions against the current checkout.
-- Ask only about missing decisions that materially affect behavior; continue independent work while waiting. For explanation-only or review-only requests, report findings and wait for implementation authorization.
-- State the intended change and validation briefly. Keep the scope aligned with the user's request; use the Git workflow skill for requested branch/PR delivery.
+For a question or review, explain what you found and wait for a request to edit. For a requested change, inspect the working tree, applicable repository guidance, relevant source, and existing tests. Identify the expected result and how to check it. For a bug, reproduce the problem or find direct evidence in the code before choosing a fix.
 
-## Implement
+## Make the change
 
-- Make the smallest coherent change using existing patterns. Preserve unrelated user edits and avoid speculative abstractions or dependencies.
-- This static Astro site uses file-based routes, Content Collections and vanilla CSS. Keep browser-only enhancements compatible with static HTML.
-- Edit content in `posts/**/*.md` and `books/*.md`, following the front-matter rules in `README.md`. The collections load Markdown directly.
-- Use npm and the committed lockfile. CI runs Node.js 24. Follow `.prettierrc`; format only the files changed by the task.
-- Keep secrets out of source and client assets. Preserve build-time HTML sanitization when rendering Markdown.
+- Follow existing patterns and preserve unrelated edits. Format the files you change using the repository's Prettier configuration.
+- Use the Node.js version in `mise.toml` and npm with the committed lockfile.
+- Keep posts in `posts/**/*.md` and books in `books/*.md`. See the [README](../../../README.md) for front-matter examples.
+- Keep Astro pages usable as static HTML when adding browser interactions. Preserve build-time Markdown sanitization and keep secrets out of source files and client assets.
 
-## Test
+## Verify the result
 
-Choose checks that exercise the affected behavior and run required repository checks:
+Run `git diff --check` and `npm run format:check` for every change. Choose the additional checks that exercise the affected behavior.
 
-| Change                                     | Validation                                                                                  |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Every change                               | `git diff --check` and `npm run format:check`                                               |
-| Posts, books, or parser behavior           | `npm run test:posts`                                                                        |
-| Astro components                           | `npm run check` and `npm run build`                                                         |
-| Routes, prerendering, or deployment output | `npm run build`; run `npm run test:artifact` and `npm run test:browser`                     |
-| Visible UI                                 | Preview locally and check the affected interactions, viewport sizes, and language rendering |
+| Change                                        | Additional checks                                                                                                      |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Documentation                                 | Review the edited instructions, examples, and links.                                                                   |
+| Posts, books, or Markdown parsing             | Run `npm run test:posts`.                                                                                              |
+| Astro components                              | Run `npm run check` and `npm run build`.                                                                               |
+| Routes, content, search, or deployment output | Run `npm run build`, then `npm run test:artifact` and `npm run test:browser`.                                          |
+| Visible UI                                    | Preview the affected page. Check the interaction, accessibility, viewport sizes, and languages relevant to the change. |
 
-Add regression tests for meaningful changed behavior. Documentation-only edits need formatting and content/link review rather than unrelated runtime tests. Fix failures caused by the change and rerun the affected checks; distinguish unrelated baseline failures. Report unavailable checks as blocked, never passed.
+Add a regression test when existing coverage misses the behavior being fixed. If a check fails, investigate the cause, fix issues introduced by the change, and rerun the affected checks.
 
 ### Full production checks
 
-From a clean checkout using the Node.js version configured in `mise.toml`, run:
+For a full verification run, use a clean checkout with the project's mise environment active.
 
 ```sh
 npm ci
@@ -50,9 +46,8 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-## Review and report
+## Finish local review
 
-- Inspect the final diff for correctness, scope, edge cases, accessibility when relevant, and accidental secret/generated-file changes. Check acceptance criteria against observed results.
-- Fix discovered issues and repeat only the checks affected by those fixes.
-- Report the outcome, key changes, checks actually run, and material limitations. Separate local/mock validation from live or deployed evidence.
-- Do not claim a feature is verified solely because it builds. Commit, push, open a PR, or merge only within the user's delivery authorization.
+Read the final diff for unintended changes and compare the observed behavior with the request. Report what changed, which checks passed, and any failures or limits on verification.
+
+Leave edits in the working tree for review. When the user explicitly requests a commit, push, pull request, or merge, follow the [Git workflow](../git-workflow/SKILL.md) for the requested action.

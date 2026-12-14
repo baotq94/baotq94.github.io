@@ -7,29 +7,17 @@ A static Astro personal site. Posts and books live in Markdown collections. GitH
 ```mermaid
 treeView-beta
     baotq94.github.io/
-        books/
-        posts/
-            Backend/
-            Building/
-            Cloud/
-            Personal/
-        public/
-        scripts/
+        posts/                 # Blog articles in Markdown, grouped by topic
+        books/                 # One Markdown file per book, with an optional review
+        public/                # Fonts and icons copied directly to the site
         src/
-            components/
-                Card.astro
-            layouts/
-                Site.astro
-            lib/
-            pages/
-                index.astro
-            styles/
-            content.config.ts
-        tests/
-        astro.config.mjs
-        mise.toml
-        package.json
-        README.md
+            pages/             # File-based routes for the home, blog, and books pages
+            layouts/Site.astro # Shared page layout
+            content.config.ts  # Loads the post and book Markdown collections
+            lib/schemas.ts     # Defines and validates post and book front matter
+        astro.config.mjs       # Configures static output, the sitemap, and Markdown rendering
+        package.json           # Declares dependencies and npm commands for development and builds
+        scripts/build-search.mjs # Builds Pagefind search indexes after the Astro build
 ```
 
 ## Local commands
