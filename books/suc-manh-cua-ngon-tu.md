@@ -7,5 +7,3 @@ summary: "Don Gabor phân tích những cuộc trò chuyện ở nơi làm việ
 link: https://search.worldcat.org/title/Suc-manh-cua-ngon-tu-Words-that-win/oclc/1195887811
 lang: vi
 ---
-
-Dịch giả: Kim Vân.

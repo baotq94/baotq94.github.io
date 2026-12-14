@@ -7,5 +7,3 @@ summary: "Qua lời kể của Red, những năm tháng Andy Dufresne sống tro
 link: https://www.goodreads.com/book/show/249565204
 lang: vi
 ---
-
-Dịch giả: Đỗ Phan Thu Hà.
