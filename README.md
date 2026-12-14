@@ -4,7 +4,10 @@ A static Astro personal site. Posts and books live in Markdown collections. GitH
 
 ## Local commands
 
-Use Node.js 24 and install dependencies with `npm ci`.
+```sh
+mise install
+npm ci
+```
 
 | Command           | Purpose                                                     |
 | ----------------- | ----------------------------------------------------------- |
@@ -17,12 +20,6 @@ Use Node.js 24 and install dependencies with `npm ci`.
 To try full-text search locally, run `npm run build` followed by `npm run preview`. The build generates the Pagefind indexes from published article and book content.
 
 ## Posts
-
-Organize posts in `posts/Backend/`, `posts/Cloud/`, `posts/Building/`, and `posts/Personal/`.
-The loader reads Markdown recursively. Filenames must be unique across folders because URLs use
-`/blog/<file name without .md>/`. Use `excerpt` for the description; the body is optional.
-Set `status: draft` while writing, then change it to `status: post` to publish. Drafts are validated
-but excluded from listings and production pages.
 
 ```yaml
 ---
@@ -50,8 +47,6 @@ flowchart TD
 ````
 
 ## Books
-
-Create one `books/<slug>.md` file per book. Its filename is the link target at `/books/#<slug>`. Put the optional review below the front matter. Books are grouped by finish year and ordered by `order`, then by finish date.
 
 ```yaml
 ---
