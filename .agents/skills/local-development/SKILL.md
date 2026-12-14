@@ -34,6 +34,22 @@ Choose checks that exercise the affected behavior and run required repository ch
 
 Add regression tests for meaningful changed behavior. Documentation-only edits need formatting and content/link review rather than unrelated runtime tests. Fix failures caused by the change and rerun the affected checks; distinguish unrelated baseline failures. Report unavailable checks as blocked, never passed.
 
+### Full production checks
+
+From a clean checkout using the Node.js version configured in `mise.toml`, run:
+
+```sh
+npm ci
+npm run format:check
+npm run lint
+npm run check
+npm test
+npm run build
+npm run test:artifact
+npx playwright install chromium
+npm run test:browser
+```
+
 ## Review and report
 
 - Inspect the final diff for correctness, scope, edge cases, accessibility when relevant, and accidental secret/generated-file changes. Check acceptance criteria against observed results.
