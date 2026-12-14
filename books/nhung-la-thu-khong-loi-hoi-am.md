@@ -7,5 +7,3 @@ summary: "Trên đường đi, một chàng trai viết thư cho những ngườ
 link: https://www.goodreads.com/vi/book/show/37226704
 lang: vi
 ---
-
-Dịch giả: Sun Tzô.

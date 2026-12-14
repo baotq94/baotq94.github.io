@@ -7,5 +7,3 @@ summary: "Trong những giấc mơ của chàng trai Einstein, mỗi thế giớ
 link: https://www.goodreads.com/book/show/13638964
 lang: vi
 ---
-
-Dịch giả: Lê Chu Cầu.

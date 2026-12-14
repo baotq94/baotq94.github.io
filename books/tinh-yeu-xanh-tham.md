@@ -7,5 +7,3 @@ summary: "Sau tai nạn máy bay, cô gia sư Anna và cậu học trò T.J. m�
 link: https://www.fahasa.com/tinh-yeu-xanh-tham.html
 lang: vi
 ---
-
-Dịch giả: Nguyễn Cẩm Vân.
